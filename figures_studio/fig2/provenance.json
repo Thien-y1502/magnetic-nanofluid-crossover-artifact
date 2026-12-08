@@ -1,0 +1,28 @@
+{
+  "stem": "fig2",
+  "preset": "springer_snjnl",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T19:24:36.233160+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig2.pdf",
+      "sha256": "1f32cbd4b9b0ff1a8f83f629eb32f98684e0489b526f0fffd6f134bba0c88443"
+    },
+    "svg": {
+      "file": "fig2.svg",
+      "sha256": "3b1cd3edd1c767d3d0af4bba85df295a29d35d23afe4ab693f7302778cd1d19d"
+    },
+    "png": {
+      "file": "fig2.png",
+      "sha256": "aad2e44c1aec7cf94ace6cbb82e7961b5dad69f1dca74c32a83883604aa981f9"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "admissibility_matrix.csv",
+      "sha256": "630f8d263e6c4997e83b93efde82521ab803e01b4ee56e0ffb35a2d928b281b5"
+    }
+  ],
+  "notes": "4x6 admissibility heatmap matching 146/168 accepted BVP cases."
+}

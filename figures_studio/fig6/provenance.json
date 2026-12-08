@@ -1,0 +1,28 @@
+{
+  "stem": "fig6",
+  "preset": "springer_snjnl",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T19:24:40.729453+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig6.pdf",
+      "sha256": "45acfe899165b3b1620cdc307afa2f490fa0f5ac5b3cd5d87915ed52e44235bd"
+    },
+    "svg": {
+      "file": "fig6.svg",
+      "sha256": "84ce81e74be37f23ad3adbd88ff8efaad190b676bf973bab3540365f785ca329"
+    },
+    "png": {
+      "file": "fig6.png",
+      "sha256": "106fc6c433e288fe0498a4d1e99491a0dcd506248c3209dce076dc716c2b58bc"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "relative_spans.csv",
+      "sha256": "02c88c346d0129c135496f7f858b4930c78908d71d3d9d62ae4add46fa9416a2"
+    }
+  ],
+  "notes": "Scale-matched slopegraph of relative closure spans (%)."
+}

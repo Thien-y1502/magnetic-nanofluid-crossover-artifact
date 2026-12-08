@@ -1,0 +1,28 @@
+{
+  "stem": "fig5",
+  "preset": "springer_snjnl",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T19:24:40.008621+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig5.pdf",
+      "sha256": "3a3535c1d37a96d1eb226d47afcfec36704de5d0eb59ab222c789608fa5a2578"
+    },
+    "svg": {
+      "file": "fig5.svg",
+      "sha256": "d11420cf3895255421d832302830837ac94c1ed6c713a5b71e5541a2cb3beed8"
+    },
+    "png": {
+      "file": "fig5.png",
+      "sha256": "13a4fd44cebc759fd56e601e7027162a10f3dbaf492d3bef6c4379a91360434e"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "scaling_curves_D17.csv",
+      "sha256": "d8aa5fcedaa4650a51874e15dda2583aa70b5b277d534810a4898c8551ade237"
+    }
+  ],
+  "notes": "D17 curve collapse from raw M to rescaled Lambda coordinate."
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Material-Rescaled Magnetic Wall-Shear Crossovers under Effective-Property Closures in a Nonlinear Rotating-Sphere Boundary-Value Model: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
+  "description": "Reproducible extracted numerical tables and vector figures for closure-rescaled magnetic wall-shear crossover diagnostics in a rotating-sphere Cross nanofluid system.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "keywords": [
+    "magnetohydrodynamics,cross-nanofluid,magnetic-crossover,bruggeman,effective-property-closure"
+  ],
+  "creators": [
+    {
+      "name": "Nguyen, Minh Tuan",
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT)"
+    },
+    {
+      "name": "Bui, Phi Hung",
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT)"
+    }
+  ]
+}

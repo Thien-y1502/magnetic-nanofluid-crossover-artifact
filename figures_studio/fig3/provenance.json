@@ -1,0 +1,28 @@
+{
+  "stem": "fig3",
+  "preset": "springer_snjnl",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T19:24:37.493412+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig3.pdf",
+      "sha256": "b1d72da5a0ddff614246adabcb6771af55a64813a3ff7096190f8184481530e5"
+    },
+    "svg": {
+      "file": "fig3.svg",
+      "sha256": "2954af161a5299fe225fe43c2b82305ac0db04133631744fa2b8ad3b0c0e7185"
+    },
+    "png": {
+      "file": "fig3.png",
+      "sha256": "58865add4a2a784b0fe08e0888ace7e98183b6e7da14123430f727781d43e835"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "crossing_points.csv",
+      "sha256": "479f03a098e098aa63d0a5640547e068ce02166111cda9efb52e4084922a3709"
+    }
+  ],
+  "notes": "Raw vs rescaled shear-zero estimates across 7 closures for D05, D11, D17."
+}

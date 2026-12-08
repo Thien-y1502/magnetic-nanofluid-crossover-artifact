@@ -1,0 +1,28 @@
+{
+  "stem": "fig7",
+  "preset": "springer_snjnl",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T19:24:42.191996+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig7.pdf",
+      "sha256": "e1d1d611dad3e88f770786135317182339424409be408c817daa6bd5811200a1"
+    },
+    "svg": {
+      "file": "fig7.svg",
+      "sha256": "80b697a1f314173bfccc5f7bae1fc5a2d756d9398ad6f5f1967cad489212340b"
+    },
+    "png": {
+      "file": "fig7.png",
+      "sha256": "763419ac365a63ed053a4e27073ce29d4c1815dd72f43a1c660e1da5c381d1e5"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "thermal_outputs_D17.csv",
+      "sha256": "7958dfa0419c80802ba59e1f816583152ec1b4ff506f0ab31cebd1e87b382af8"
+    }
+  ],
+  "notes": "D17 Nu and Sh outputs vs M across representative closures."
+}

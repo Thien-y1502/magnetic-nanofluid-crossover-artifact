@@ -1,0 +1,28 @@
+{
+  "stem": "fig4",
+  "preset": "springer_snjnl",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T19:24:38.583574+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig4.pdf",
+      "sha256": "aacd8149aab40ca98ee0b14325e06075746a2a295b2f9e3da4a1248d422d61c1"
+    },
+    "svg": {
+      "file": "fig4.svg",
+      "sha256": "6441cd84f1591e73814f820f08bbcfa527c29d476da4e95712fceba2dce66487"
+    },
+    "png": {
+      "file": "fig4.png",
+      "sha256": "dabb739fd4d849c647cc4cdf2fcf16a92cc6929bff967a8db9ae0d2338c40084"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "shear_curves_M.csv",
+      "sha256": "f6dedac54ccc1e8791dc79c3e94cff9e5a4327c0f2b4c07ec6ab0aa864c2a0e6"
+    }
+  ],
+  "notes": "D17 and D11 streamwise wall-shear curves across representative closure arms."
+}
