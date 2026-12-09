@@ -19,7 +19,7 @@ V2_SHARED = PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"
 if str(V2_SHARED) not in sys.path:
     sys.path.insert(0, str(V2_SHARED))
 
-from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, place_top_legend, style_axes  # noqa: E402
+from q1_figure_kit import OI, add_clean_lateral_callout, apply_style, export_figure, place_top_legend, style_axes  # noqa: E402
 
 
 def read_csv(name: str):
@@ -45,7 +45,7 @@ def build_fig3() -> None:
     rows, src_p = read_csv("crossing_points.csv")
     designs = ["D05", "D11", "D17"]
 
-    fig, axs = plt.subplots(1, 2, figsize=(8.0, 4.3), constrained_layout=True)
+    fig, axs = plt.subplots(1, 2, figsize=(6.8, 3.85), constrained_layout=True)
 
     for ax, col_key, title_txt, ylab, ylims in zip(
         axs,
@@ -95,27 +95,28 @@ def build_fig3() -> None:
     d17_m_max = max(float(r["M_cross"]) for r in d17_sub)
     d17_l_mean = float(np.mean([float(r["Lambda_cross"]) for r in d17_sub]))
 
-    ortho_callout(
+    add_clean_lateral_callout(
         axs[0],
-        "D17 raw span:\n0.0875 (4.36%)",
+        text="D17 raw span:\n0.0875 (4.36%)",
         xy=(1.81, d17_m_max),
-        xytext=(0.75, 2.36),
+        xytext=(0.82, 2.38),
         color=OI["orange"],
-        mode="hv",
-        fontsize=9.2,
+        side="left",
+        shrinkB=7.0,
+        fontsize=9.0,
     )
-    ortho_callout(
+    add_clean_lateral_callout(
         axs[1],
-        "D17 rescaled span:\n0.15% (collapsed)",
-        xy=(1.85, d17_l_mean),
-        xytext=(0.72, 1.438),
+        text="D17 rescaled span:\n0.15% (collapsed)",
+        xy=(1.81, d17_l_mean),
+        xytext=(0.82, 1.445),
         color=OI["green"],
-        mode="hv",
-        fontsize=9.2,
+        side="left",
+        shrinkB=7.0,
+        fontsize=9.0,
     )
-    fig.set_size_inches(8.0, 4.45)
-    fig.suptitle("Closure-specific shear-zero estimates on raw vs material-rescaled coordinates", y=0.985, fontsize=11.0, fontweight="bold")
-    place_top_legend(fig, ncol=2, y=0.865, fontsize=9.0, top_margin=0.78)
+    fig.set_size_inches(6.8, 3.85)
+    place_top_legend(fig, ncol=2, y=0.89, fontsize=9.0, top_margin=0.81)
 
     export_figure(
         fig,

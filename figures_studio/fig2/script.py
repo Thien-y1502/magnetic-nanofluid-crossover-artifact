@@ -19,7 +19,7 @@ V2_SHARED = PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"
 if str(V2_SHARED) not in sys.path:
     sys.path.insert(0, str(V2_SHARED))
 
-from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, style_axes  # noqa: E402
+from q1_figure_kit import OI, apply_style, export_figure, place_top_legend, style_axes  # noqa: E402
 
 
 def read_csv(name: str):
@@ -53,8 +53,9 @@ def build_fig2() -> None:
         mat[i, j] = int(r["admissible_count"])
 
     fig, (ax, ax_tot) = plt.subplots(
-        1, 2, figsize=(7.6, 3.8), gridspec_kw={"width_ratios": [6.0, 1.45]}, constrained_layout=True
+        1, 2, figsize=(6.8, 3.85), gridspec_kw={"width_ratios": [5.6, 1.75]}, constrained_layout=True
     )
+    fig.set_constrained_layout_pads(w_pad=0.16, wspace=0.14)
 
     im = ax.imshow(mat, cmap="YlGnBu", vmin=0, vmax=7, aspect="auto")
     ax.set_xticks(range(len(m_vals)))
@@ -75,20 +76,23 @@ def build_fig2() -> None:
     totals = mat.sum(axis=1)
     y_pos = np.arange(len(designs))
     bar_cols = [OI["blue"], OI["blue"], OI["orange"], OI["green"]]
-    ax_tot.barh(y_pos, totals, color=bar_cols, height=0.58, edgecolor="white", lw=0.7)
+    bar_lbls = ["Low-M stiffness (D05, D11)", None, "Sign-crossing D17", "No crossing (D27)"]
+    for yp, tot, bc, bl in zip(y_pos, totals, bar_cols, bar_lbls):
+        ax_tot.barh(yp, tot, color=bc, height=0.58, edgecolor="white", lw=0.7, label=bl)
     ax_tot.set_yticks(y_pos)
     ax_tot.set_yticklabels([])
     ax_tot.invert_yaxis()
-    ax_tot.set_xlim(0, 56)
+    ax_tot.set_xlim(0, 64)
     ax_tot.set_xlabel("Total / 42")
     ax_tot.set_title("Design total")
     for i, t in enumerate(totals):
-        ax_tot.text(t + 1.5, i, f"{t}/42", ha="left", va="center", fontsize=9.2, color=OI["black"])
+        ax_tot.text(t + 1.8, i, f"{t}/42", ha="left", va="center", fontsize=9.2, color=OI["black"])
     style_axes(ax_tot, grid="major")
 
-    cb = fig.colorbar(im, ax=ax, shrink=0.88, pad=0.025)
-    cb.set_label("Admissible arms", fontsize=9.5)
+    cb = fig.colorbar(im, ax=ax, shrink=0.88, pad=0.03)
+    cb.set_label("Admissible arms", fontsize=9.5, labelpad=6)
     cb.ax.tick_params(labelsize=9.0)
+    place_top_legend(fig, handles=ax_tot.get_legend_handles_labels()[0], labels=ax_tot.get_legend_handles_labels()[1], ncol=3, y=0.90, fontsize=8.5, top_margin=0.80)
 
     export_figure(
         fig,

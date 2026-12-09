@@ -33,44 +33,44 @@
 ]
 
 % Tier 1: Composition & Closure Inputs
-\node[box=OIBlue, minimum width=4.6cm, minimum height=1.25cm] (phi) at (0, 0) {
+\node[box=OIBlue, minimum width=4.3cm, minimum height=1.25cm] (phi) at (0, 0) {
     \textbf{Composition Design $\boldsymbol\phi$}\\
     D05, D11, D17, D27 ($\phi_T = 0.06$)
 };
-\node[box=OISlate, minimum width=4.6cm, minimum height=1.25cm] (closure) at (6.4, 0) {
+\node[box=OISlate, minimum width=4.3cm, minimum height=1.25cm] (closure) at (5.6, 0) {
     \textbf{Effective-Property Closure $c$}\\
     $6$ Seq.\ Maxwell + $1$ Bruggeman
 };
 
 % Tier 2: Effective Property Node & Raw M
-\node[plainbox, minimum width=5.6cm, minimum height=1.25cm] (props) at (3.2, -2.35) {
+\node[plainbox, minimum width=5.2cm, minimum height=1.25cm] (props) at (2.8, -2.35) {
     \textbf{Effective Ratios}\\
     Invariant $(\rho_r, \mu_r)$, Closure-specific $(k_r, \sigma_r)$
 };
 
-\node[box=OIBlue, minimum width=4.1cm, minimum height=1.25cm] (mraw) at (-3.2, -4.85) {
+\node[box=OIBlue, minimum width=3.8cm, minimum height=1.25cm] (mraw) at (-2.4, -4.85) {
     \textbf{Magnetic Sweep $M$}\\
     $\{1.5, 1.7, 1.9, 2.1, 2.3, 2.5\}$
 };
 
 % Tier 3: Composite Parameter & Momentum BVP
-\node[box=OIOrange, minimum width=4.8cm, minimum height=1.25cm] (lam) at (3.2, -4.85) {
+\node[box=OIOrange, minimum width=4.3cm, minimum height=1.25cm] (lam) at (2.8, -4.85) {
     \textbf{Composite Coordinate}\\
     $\Lambda = M \sigma_r / \rho_r = M q_{dc}$
 };
 
-\node[box=OISlate, minimum width=4.8cm, minimum height=1.25cm] (vel) at (9.6, -4.85) {
+\node[box=OISlate, minimum width=4.4cm, minimum height=1.25cm] (vel) at (8.2, -4.85) {
     \textbf{Closed Momentum BVP}\\
     $f, g$ on $\eta \in [0, 8]$ (independent of $k_r$)
 };
 
 % Tier 4: Shear-Zero Crossing & Downstream Thermal/Solutal BVP
-\node[box=OIOrange, minimum width=4.8cm, minimum height=1.35cm] (root) at (3.2, -7.55) {
+\node[box=OIOrange, minimum width=4.3cm, minimum height=1.35cm] (root) at (2.8, -7.55) {
     \textbf{Wall-Shear Crossover}\\
     $C_{frx} = 0 \implies \widehat{M}_{\mathrm{cross}}, \widehat{\Lambda}_{\mathrm{cross}}$
 };
 
-\node[box=OIGreen, minimum width=4.8cm, minimum height=1.35cm] (heat) at (9.6, -7.55) {
+\node[box=OIGreen, minimum width=4.4cm, minimum height=1.35cm] (heat) at (8.2, -7.55) {
     \textbf{Downstream Heat/Species BVP}\\
     $\theta, \chi$ ($\mathrm{Nu}, \mathrm{Sh}$ depend on $k_r$)
 };
@@ -84,11 +84,11 @@
 \draw[ortho=OIOrange] (lam.east) -- (vel.west);
 
 % Orthogonal k_r bypass into downstream Heat/Species BVP
-\draw[ortho=OIGreen] (props.east) -- ++(7.15, 0) |- (heat.east);
+\draw[ortho=OIGreen] (props.east) -- ++(5.95, 0) |- (heat.east);
 
-% Orthogonal momentum outputs into Heat/Species BVP & cleanly down the center corridor to Shear Zero
+% Orthogonal momentum outputs into Heat/Species BVP & cleanly from bottom-left across corridor to Shear Zero
 \draw[ortho=OISlate] (vel.south) -- (heat.north);
-\draw[ortho=OIOrange] ([yshift=-0.28cm]vel.west) -- ++(-0.80, 0) |- (root.east);
+\draw[ortho=OIOrange] ([xshift=-1.35cm]vel.south) |- (root.east);
 
 \end{tikzpicture}
 \end{document}

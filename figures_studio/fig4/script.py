@@ -19,7 +19,7 @@ V2_SHARED = PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"
 if str(V2_SHARED) not in sys.path:
     sys.path.insert(0, str(V2_SHARED))
 
-from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, place_top_legend, style_axes  # noqa: E402
+from q1_figure_kit import OI, add_clean_lateral_callout, apply_style, export_figure, place_top_legend, style_axes  # noqa: E402
 
 
 def read_csv(name: str):
@@ -41,12 +41,12 @@ ARM_STYLE = {
 
 
 def build_fig4() -> None:
-    apply_style("springer_snjnl", base_font=10.0, title_font=10.5, tick_font=9.5, legend_font=9.0)
+    apply_style("springer_snjnl", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=8.8)
     rows, src_p = read_csv("shear_curves_M.csv")
-    fig, axs = plt.subplots(1, 2, figsize=(8.0, 4.1), constrained_layout=True)
+    fig, axs = plt.subplots(1, 2, figsize=(6.8, 3.75), sharey=True, constrained_layout=True)
 
     for ax, did, title_txt in zip(axs, ("D17", "D11"), ("(a) Composition D17", "(b) Composition D11")):
-        sub = [r for r in rows if r["panel"] == did]
+        sub = [r for r in rows if r["panel"] == did and float(r["M"]) >= 1.70]
         for arm in ("Bruggeman", "Maxwell_MoS2_first", "Maxwell_Au_first"):
             pts = sorted([(float(r["M"]), float(r["Cfrx"])) for r in sub if r["closure_arm"] == arm])
             st = ARM_STYLE[arm]
@@ -63,23 +63,24 @@ def build_fig4() -> None:
             )
         ax.axhline(0.0, color=OI["black"], lw=1.0, ls="--", zorder=2)
         ax.set_xlabel(r"Raw magnetic parameter $M$")
-        ax.set_ylabel(r"Streamwise wall shear $C_{frx}$")
         ax.set_title(title_txt)
         ax.set_xlim(1.65, 2.55)
+        ax.set_ylim(-4.15, 1.68)
         style_axes(ax, grid="major")
+    axs[0].set_ylabel(r"Streamwise wall shear $C_{frx}$")
 
-    ortho_callout(
+    add_clean_lateral_callout(
         axs[0],
-        r"Sign crossing bracket near $M \approx 2.0$",
-        xy=(2.08, 0.0),
-        xytext=(2.20, -3.55),
+        text=r"Sign-crossing bracket ($M \in [1.9, 2.1]$)",
+        xy=(2.00, -0.04),
+        xytext=(2.15, -3.55),
         color=OI["orange"],
-        mode="vh",
-        fontsize=9.0,
+        side="right",
+        ha="center",
+        shrinkB=6.0,
+        fontsize=8.6,
     )
-    fig.set_size_inches(8.0, 4.40)
-    fig.suptitle("Streamwise wall-shear trajectories over admissible magnetic grid samples", y=0.985, fontsize=11.0, fontweight="bold")
-    place_top_legend(fig, ncol=3, y=0.865, fontsize=9.0, top_margin=0.78)
+    place_top_legend(fig, ncol=3, y=0.89, fontsize=8.8, top_margin=0.81)
 
     export_figure(
         fig,

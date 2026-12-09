@@ -69,10 +69,9 @@ def build_fig6() -> None:
     ax.set_xlim(-0.42, 1.44)
     ax.set_ylim(-0.15, 4.95)
     ax.set_ylabel("Closure range / within-design mean (%)")
-    ax.set_title("Relative closure dispersion before and after magnetic rescaling")
+    ax.set_title("Relative closure dispersion before and after magnetic rescaling", pad=10)
     style_axes(ax, grid="major")
-    fig.set_size_inches(6.6, 4.65)
-    place_top_legend(fig, ncol=2, y=0.885, fontsize=9.0, top_margin=0.77)
+    fig.set_size_inches(6.6, 3.85)
 
     export_figure(
         fig,

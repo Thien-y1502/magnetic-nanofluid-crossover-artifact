@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Continuous Brent root refinement, DOP853 shooting verification, domain-extension results, and V2 figures for magnetic nanofluid crossovers.
+Continuous Brent root refinement, DOP853 shooting verification, domain-extension results, and Stage 6 V2 figure scripts.
 
 ## Repository Structure
 
