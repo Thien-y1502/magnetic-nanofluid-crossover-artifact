@@ -15,8 +15,9 @@ STUDIO_DIR = Path(__file__).resolve().parent
 OVERLEAF_DIR = PAPER_DIR / "overleaf_package"
 RES_DIR = PAPER_DIR / "experiments" / "results"
 
-V2_SHARED = Path(r"<LOCAL_WORKSPACE_REDACTED>")
-sys.path.insert(0, str(V2_SHARED))
+V2_SHARED = PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"
+if str(V2_SHARED) not in sys.path:
+    sys.path.insert(0, str(V2_SHARED))
 
 from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, style_axes  # noqa: E402
 from compile_tikz import compile_tikz  # noqa: E402
@@ -232,7 +233,7 @@ def build_fig3() -> None:
         for i, d in enumerate(designs):
             sub = [r for r in rows if r["design_id"] == d]
             brug = [float(r[col_key]) for r in sub if r["closure_arm"] == "Bruggeman"]
-            seqs = [float(r[col_key]) for r in sub if r["closure_arm"] != "Bruggeman"]
+            seqs = [float(r[col_key]) for r in sub if r["closure_arm"].startswith("Maxwell")]
             offsets = np.linspace(-0.14, 0.14, len(seqs))
             ax.scatter(
                 np.full(len(seqs), i) + offsets,

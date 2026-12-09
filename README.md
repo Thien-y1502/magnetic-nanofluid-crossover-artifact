@@ -1,8 +1,8 @@
-# Material-Rescaled Magnetic Wall-Shear Crossovers under Effective-Property Closures in a Nonlinear Rotating-Sphere Boundary-Value Model
+# Material-Rescaled Magnetic Wall-Shear Crossovers under Effective-Property Closures
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducible extracted numerical tables and vector figures for closure-rescaled magnetic wall-shear crossover diagnostics in a rotating-sphere Cross nanofluid system.
+Continuous Brent root refinement, L=8..12 domain check, DOP853 shooting & V2 figures for 39_J30 (alongside Zenodo 23945302).
 
 ## Repository Structure
 

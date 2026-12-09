@@ -1,0 +1,127 @@
+{
+  "dispersion_comparison": {
+    "D05": {
+      "coarse_h02": {
+        "S_M": 0.04724152,
+        "100_S_Lambda_pct": 0.3909408,
+        "Lambda_mean": 1.49339236,
+        "max_M_domain_shift": 0.077143666
+      },
+      "exact_L8": {
+        "S_M": 0.05648391,
+        "100_S_Lambda_pct": 0.0,
+        "Lambda_mean": 1.48103118,
+        "max_M_domain_shift": 0.077143666
+      },
+      "exact_L12": {
+        "S_M": 0.05824644,
+        "100_S_Lambda_pct": 0.0,
+        "Lambda_mean": 1.52724533,
+        "max_M_domain_shift": 0.077143666
+      }
+    },
+    "D11": {
+      "coarse_h02": {
+        "S_M": 0.03181088,
+        "100_S_Lambda_pct": 0.86072686,
+        "Lambda_mean": 1.3688454,
+        "max_M_domain_shift": 0.069810101
+      },
+      "exact_L8": {
+        "S_M": 0.04964531,
+        "100_S_Lambda_pct": 0.0,
+        "Lambda_mean": 1.35883552,
+        "max_M_domain_shift": 0.069810101
+      },
+      "exact_L12": {
+        "S_M": 0.05129068,
+        "100_S_Lambda_pct": 0.0,
+        "Lambda_mean": 1.40387079,
+        "max_M_domain_shift": 0.069810101
+      }
+    },
+    "D17": {
+      "coarse_h02": {
+        "S_M": 0.08750502,
+        "100_S_Lambda_pct": 0.14993412,
+        "Lambda_mean": 1.39136445,
+        "max_M_domain_shift": 0.067749672
+      },
+      "exact_L8": {
+        "S_M": 0.08955976,
+        "100_S_Lambda_pct": 0.0,
+        "Lambda_mean": 1.37945818,
+        "max_M_domain_shift": 0.067749672
+      },
+      "exact_L12": {
+        "S_M": 0.09249734,
+        "100_S_Lambda_pct": 0.0,
+        "Lambda_mean": 1.42470474,
+        "max_M_domain_shift": 0.067749672
+      }
+    }
+  },
+  "shooting_at_Mstar": [
+    {
+      "design_id": "D17",
+      "closure": "Bruggeman",
+      "M_star_L8": 2.06552389,
+      "Lambda_star_L8": 1.37945818,
+      "Cfrx_bvp_at_Mstar": 5.576443802527936e-10,
+      "Cfrx_shoot_DOP853_at_Mstar": 5.576443802527936e-10,
+      "shoot_bc_res": 2.2766966090159713e-10
+    },
+    {
+      "design_id": "D17",
+      "closure": "Seq_MoS2_Au_SiO2",
+      "M_star_L8": 1.97596413,
+      "Lambda_star_L8": 1.37945818,
+      "Cfrx_bvp_at_Mstar": 1.2510464977419757e-11,
+      "Cfrx_shoot_DOP853_at_Mstar": 1.2510464977419757e-11,
+      "shoot_bc_res": 2.2561819079669476e-10
+    },
+    {
+      "design_id": "D17",
+      "closure": "Seq_Au_MoS2_SiO2",
+      "M_star_L8": 1.97705369,
+      "Lambda_star_L8": 1.37945818,
+      "Cfrx_bvp_at_Mstar": 1.3819805908715823e-11,
+      "Cfrx_shoot_DOP853_at_Mstar": 1.3819805908715823e-11,
+      "shoot_bc_res": 2.2561663648446029e-10
+    }
+  ],
+  "low_M_continuation": [
+    {
+      "design_id": "D05",
+      "closure": "Bruggeman",
+      "M": 1.7,
+      "continuation_success": false,
+      "Cfrx": null,
+      "nodes": 15811
+    },
+    {
+      "design_id": "D05",
+      "closure": "Bruggeman",
+      "M": 1.5,
+      "continuation_success": false,
+      "Cfrx": null,
+      "nodes": 35887
+    },
+    {
+      "design_id": "D11",
+      "closure": "Bruggeman",
+      "M": 1.5,
+      "continuation_success": false,
+      "Cfrx": null,
+      "nodes": 31579
+    },
+    {
+      "design_id": "D17",
+      "closure": "Bruggeman",
+      "M": 1.5,
+      "continuation_success": false,
+      "Cfrx": null,
+      "nodes": 32188
+    }
+  ]
+}
