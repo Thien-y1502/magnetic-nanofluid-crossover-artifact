@@ -19,7 +19,7 @@ V2_SHARED = PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"
 if str(V2_SHARED) not in sys.path:
     sys.path.insert(0, str(V2_SHARED))
 
-from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, style_axes  # noqa: E402
+from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, place_top_legend, style_axes  # noqa: E402
 
 
 def read_csv(name: str):
@@ -113,10 +113,9 @@ def build_fig3() -> None:
         mode="hv",
         fontsize=9.2,
     )
-    axs[0].legend(loc="lower left", fontsize=9.0)
-    axs[1].legend(loc="upper right", fontsize=9.0)
-
-    fig.suptitle("Closure-specific shear-zero estimates on raw vs material-rescaled coordinates", fontsize=11.0, fontweight="bold")
+    fig.set_size_inches(8.0, 4.45)
+    fig.suptitle("Closure-specific shear-zero estimates on raw vs material-rescaled coordinates", y=0.985, fontsize=11.0, fontweight="bold")
+    place_top_legend(fig, ncol=2, y=0.865, fontsize=9.0, top_margin=0.78)
 
     export_figure(
         fig,
@@ -129,6 +128,10 @@ def build_fig3() -> None:
         notes="Raw vs rescaled shear-zero estimates across 7 closures for D05, D11, D17.",
     )
 
+
+# ---------------------------------------------------------------------------
+# Figure 4: Streamwise Wall-Shear Trajectories vs Raw M (D17 & D11)
+# ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
     build_fig3()

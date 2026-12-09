@@ -19,7 +19,7 @@ V2_SHARED = PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"
 if str(V2_SHARED) not in sys.path:
     sys.path.insert(0, str(V2_SHARED))
 
-from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, style_axes  # noqa: E402
+from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, place_top_legend, style_axes  # noqa: E402
 
 
 def read_csv(name: str):
@@ -72,7 +72,6 @@ def build_fig5() -> None:
         style_axes(ax, grid="major")
 
     axs[0].set_ylabel(r"Streamwise wall shear $C_{frx}$")
-    axs[0].legend(loc="lower right", fontsize=8.8)
 
     ortho_callout(
         axs[1],
@@ -84,7 +83,9 @@ def build_fig5() -> None:
         fontsize=9.0,
     )
 
-    fig.suptitle(r"Composition D17 wall shear under coordinate rescaling ($\Lambda = M\sigma_r/\rho_r$)", fontsize=11.0, fontweight="bold")
+    fig.set_size_inches(8.0, 4.40)
+    fig.suptitle(r"Composition D17 wall shear under coordinate rescaling ($\Lambda = M\sigma_r/\rho_r$)", y=0.985, fontsize=11.0, fontweight="bold")
+    place_top_legend(fig, ncol=3, y=0.865, fontsize=9.0, top_margin=0.78)
 
     export_figure(
         fig,
@@ -97,6 +98,10 @@ def build_fig5() -> None:
         notes="D17 curve collapse from raw M to rescaled Lambda coordinate.",
     )
 
+
+# ---------------------------------------------------------------------------
+# Figure 6: Relative Closure Dispersion Slopegraph (%)
+# ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
     build_fig5()

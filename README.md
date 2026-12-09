@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Continuous Brent root refinement, L=8..12 domain check, DOP853 shooting & V2 figures for 39_J30 (alongside Zenodo 23945302).
+Continuous Brent root refinement, DOP853 shooting verification, domain-extension results, and V2 figures for magnetic nanofluid crossovers.
 
 ## Repository Structure
 

@@ -19,7 +19,7 @@ V2_SHARED = PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"
 if str(V2_SHARED) not in sys.path:
     sys.path.insert(0, str(V2_SHARED))
 
-from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, style_axes  # noqa: E402
+from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, place_top_legend, style_axes  # noqa: E402
 
 
 def read_csv(name: str):
@@ -71,7 +71,8 @@ def build_fig6() -> None:
     ax.set_ylabel("Closure range / within-design mean (%)")
     ax.set_title("Relative closure dispersion before and after magnetic rescaling")
     style_axes(ax, grid="major")
-    ax.legend(loc="upper right", fontsize=9.2)
+    fig.set_size_inches(6.6, 4.65)
+    place_top_legend(fig, ncol=2, y=0.885, fontsize=9.0, top_margin=0.77)
 
     export_figure(
         fig,
@@ -84,6 +85,10 @@ def build_fig6() -> None:
         notes="Scale-matched slopegraph of relative closure spans (%).",
     )
 
+
+# ---------------------------------------------------------------------------
+# Figure 7: Secondary Thermal (Nu) & Solutal (Sh) Outputs at D17
+# ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
     build_fig6()

@@ -19,7 +19,7 @@ V2_SHARED = PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"
 if str(V2_SHARED) not in sys.path:
     sys.path.insert(0, str(V2_SHARED))
 
-from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, style_axes  # noqa: E402
+from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, place_top_legend, style_axes  # noqa: E402
 
 
 def read_csv(name: str):
@@ -72,7 +72,6 @@ def build_fig7() -> None:
         ax.set_xlim(1.45, 2.55)
         style_axes(ax, grid="major")
 
-    axs[1].legend(loc="lower right", fontsize=8.8)
     ortho_callout(
         axs[0],
         r"$k_r$ separation persists",
@@ -83,7 +82,9 @@ def build_fig7() -> None:
         fontsize=9.2,
     )
 
-    fig.suptitle(r"Secondary heat and mass transport at D17 showing $k_r$-dependent separation", fontsize=11.0, fontweight="bold")
+    fig.set_size_inches(8.0, 4.40)
+    fig.suptitle(r"Secondary heat and mass transport at D17 showing $k_r$-dependent separation", y=0.985, fontsize=11.0, fontweight="bold")
+    place_top_legend(fig, ncol=3, y=0.865, fontsize=9.0, top_margin=0.78)
 
     export_figure(
         fig,
@@ -95,7 +96,6 @@ def build_fig7() -> None:
         dpi=600,
         notes="D17 Nu and Sh outputs vs M across representative closures.",
     )
-
 
 if __name__ == "__main__":
     build_fig7()

@@ -1,6 +1,6 @@
 {
   "title": "Material-Rescaled Magnetic Wall-Shear Crossovers under Effective-Property Closures: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Continuous Brent root refinement, L=8..12 domain check, DOP853 shooting & V2 figures for 39_J30 (alongside Zenodo 23945302).",
+  "description": "Continuous Brent root refinement, DOP853 shooting verification, domain-extension results, and V2 figures for magnetic nanofluid crossovers.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",

@@ -19,7 +19,7 @@ V2_SHARED = PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"
 if str(V2_SHARED) not in sys.path:
     sys.path.insert(0, str(V2_SHARED))
 
-from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, style_axes  # noqa: E402
+from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, place_top_legend, style_axes  # noqa: E402
 from compile_tikz import compile_tikz  # noqa: E402
 
 
@@ -289,10 +289,9 @@ def build_fig3() -> None:
         mode="hv",
         fontsize=9.2,
     )
-    axs[0].legend(loc="lower left", fontsize=9.0)
-    axs[1].legend(loc="upper right", fontsize=9.0)
-
-    fig.suptitle("Closure-specific shear-zero estimates on raw vs material-rescaled coordinates", fontsize=11.0, fontweight="bold")
+    fig.set_size_inches(8.0, 4.45)
+    fig.suptitle("Closure-specific shear-zero estimates on raw vs material-rescaled coordinates", y=0.985, fontsize=11.0, fontweight="bold")
+    place_top_legend(fig, ncol=2, y=0.865, fontsize=9.0, top_margin=0.78)
 
     export_figure(
         fig,
@@ -346,9 +345,9 @@ def build_fig4() -> None:
         mode="vh",
         fontsize=9.0,
     )
-    axs[0].legend(loc="lower right", fontsize=8.8)
-
-    fig.suptitle("Streamwise wall-shear trajectories over admissible magnetic grid samples", fontsize=11.0, fontweight="bold")
+    fig.set_size_inches(8.0, 4.40)
+    fig.suptitle("Streamwise wall-shear trajectories over admissible magnetic grid samples", y=0.985, fontsize=11.0, fontweight="bold")
+    place_top_legend(fig, ncol=3, y=0.865, fontsize=9.0, top_margin=0.78)
 
     export_figure(
         fig,
@@ -397,7 +396,6 @@ def build_fig5() -> None:
         style_axes(ax, grid="major")
 
     axs[0].set_ylabel(r"Streamwise wall shear $C_{frx}$")
-    axs[0].legend(loc="lower right", fontsize=8.8)
 
     ortho_callout(
         axs[1],
@@ -409,7 +407,9 @@ def build_fig5() -> None:
         fontsize=9.0,
     )
 
-    fig.suptitle(r"Composition D17 wall shear under coordinate rescaling ($\Lambda = M\sigma_r/\rho_r$)", fontsize=11.0, fontweight="bold")
+    fig.set_size_inches(8.0, 4.40)
+    fig.suptitle(r"Composition D17 wall shear under coordinate rescaling ($\Lambda = M\sigma_r/\rho_r$)", y=0.985, fontsize=11.0, fontweight="bold")
+    place_top_legend(fig, ncol=3, y=0.865, fontsize=9.0, top_margin=0.78)
 
     export_figure(
         fig,
@@ -457,7 +457,8 @@ def build_fig6() -> None:
     ax.set_ylabel("Closure range / within-design mean (%)")
     ax.set_title("Relative closure dispersion before and after magnetic rescaling")
     style_axes(ax, grid="major")
-    ax.legend(loc="upper right", fontsize=9.2)
+    fig.set_size_inches(6.6, 4.65)
+    place_top_legend(fig, ncol=2, y=0.885, fontsize=9.0, top_margin=0.77)
 
     export_figure(
         fig,
@@ -506,7 +507,6 @@ def build_fig7() -> None:
         ax.set_xlim(1.45, 2.55)
         style_axes(ax, grid="major")
 
-    axs[1].legend(loc="lower right", fontsize=8.8)
     ortho_callout(
         axs[0],
         r"$k_r$ separation persists",
@@ -517,7 +517,9 @@ def build_fig7() -> None:
         fontsize=9.2,
     )
 
-    fig.suptitle(r"Secondary heat and mass transport at D17 showing $k_r$-dependent separation", fontsize=11.0, fontweight="bold")
+    fig.set_size_inches(8.0, 4.40)
+    fig.suptitle(r"Secondary heat and mass transport at D17 showing $k_r$-dependent separation", y=0.985, fontsize=11.0, fontweight="bold")
+    place_top_legend(fig, ncol=3, y=0.865, fontsize=9.0, top_margin=0.78)
 
     export_figure(
         fig,
